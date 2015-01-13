@@ -34,4 +34,23 @@ chronos@localhost ~/Downloads $ ls -al *.iso
 -rw-r----- 1 chronos chronos 663748608 Jan 12 00:05 Fedora-Live-LXDE-x86_64-20-1.iso
 chronos@localhost ~/Downloads $ sudo dd bs=1M if=Fedora-Live-LXDE-x86_64-20-1.iso of=/dev/sdc
 ```
- 
+'''Note:''' This will take some time and depends on the write speed of your usb disk.  
+For the next step we will need a second usb stick or like I used a class 10 16 Gb ssd card where you want to install fedora on.  
+Reboot your chromebook with the created usb-stick in it. Press "Ctr-l" at the scary boot screen and then "esc" when seabios is shown. Now choose your usb stick from the list. It will be the first one when you don't have any other usb stick or sd-cards inserted.  
+When the boot menu of fedora is shown, press "tab" because we need to add an extra boot parameter. Add `mem=1800mb` to the boot command line. Now boot to fedora live, it is best to have a usb mouse connected at this point, because the touchpad won't work yet.  
+Double click the install to hd on the desktop.  
+Put is your extra usb stick or like I did an sd-card. Follow instructions on the screen to install when you need to select the hd then select the usb or sd-card where you want to install. Be sure to select the right one. For partitions I used LVM, but custom. I didn't want the swap partition on my sd-card, I will later add a step to create a swapfile on the internal ssd to use.  
+When you do it my way then create a partition "/boot" and a partition "/", remove any other partitions on the drive when they are there before doing this.  
+Now again just follow instructions on the screen.  
+When done just reboot again, press "Ctr-l" on the scary screen followed by "Esc" choose your usb stick or sd-card where you just installed fedora on. When you now are on the boot screen, you won't need to add the extra boot parameter `mem=1800mb`. This was just for booting the live cd.  
+When Fedora 20 is booted open a terminal window and type `su` and your root password. You can also use sudo, but you need to have defined your user as administrator at setup or add your user now to group "wheels".  
+Once we are root:
+```
+# yum update
+# yum install fedup fedora-release
+# fedup --network 21 --product=workstation
+```
+This will take some time, once done reboot your machine following the above mentioned procedure. You should now see “System Upgrade” in the boot menu from fedora, select that and let it do its thing. Again be patient it will take some time.  
+When this is done you will have a working fedora 21 where you can boot into. It just needs some little tweaks to make it better.
+
+More to come...
