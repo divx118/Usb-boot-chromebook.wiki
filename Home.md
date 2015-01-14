@@ -53,4 +53,50 @@ Once we are root:
 This will take some time, once done reboot your machine following the above mentioned procedure. You should now see “System Upgrade” in the boot menu from fedora, select that and let it do its thing. Again be patient it will take some time.  
 When this is done you will have a working fedora 21 where you can boot into. It just needs some little tweaks to make it better.
 
-More to come...
+Touchpad should work now, but is a bit insensitive to solve that we will create a xorg config file.
+
+Reference: 
+ * https://wiki.archlinux.org/index.php/HP_Chromebook_14#Touchpad_Configuration
+ * https://fedoraproject.org/wiki/How_to_enable_touchpad_click
+
+```
+$ su
+# vi /etc/X11/xorg.conf.d/50-cros-touchpad.conf
+```
+
+Copy and paste the code below in the file.
+ 
+```
+Section "InputClass" 
+    Identifier      "touchpad peppy cyapa" 
+    MatchIsTouchpad "on" 
+    MatchDevicePath "/dev/input/event*" 
+    MatchProduct    "cyapa" 
+    Option          "FingerLow" "10" 
+    Option          "FingerHigh" "10" 
+EndSection
+```
+
+Now to enable tab to click you can copy paste this below in the file /etc/X11/xorg.conf.d/50-cros-touchpad.conf.
+```
+Section  "InputClass"
+Identifier  "touchpad catchall"
+Driver  "synaptics"
+MatchIsTouchpad  "on"
+
+####################################
+## The lines that you need to add ##
+# Enable left mouse button by tapping
+Option  "TapButton1"  "1"
+# Enable vertical scrolling
+Option  "VertEdgeScroll"  "1"
+# Enable right mouse button by tapping lower right corner
+Option "RBCornerButton" "3"
+####################################
+
+MatchDevicePath  "/dev/input/event*"
+EndSection
+```
+
+Still not done ...
+
